@@ -1,0 +1,186 @@
+/* Scan this app only. */
+@import "tailwindcss" source("../");
+
+/* Field-sheet palette (docs/PLAN.md §2.2): warm survey paper, ink, one accent (hi-vis
+   yellow-green, the colour of a safety vest) and a signal red used only inside product
+   figures. The accent is a fill behind ink text, never text on paper (contrast). */
+@theme {
+  --color-paper: #f1efe8;
+  --color-paper-deep: #e6e3d9;
+  --color-ink: #101311;
+  --color-night: #0e1110;
+  --color-ground: #1b201d;
+  --color-vis: #d4f53c;
+  --color-vis-hover: #e2fa72;
+  --color-signal: #e5484d;
+  --color-muted: #5c605a;
+}
+
+/* Fonts come from next/font CSS variables set on <html> in layout.tsx. */
+@theme inline {
+  --font-display: var(--font-hx-display), Georgia, serif;
+  --font-sans: var(--font-hx-sans), system-ui, sans-serif;
+  --font-mono: var(--font-hx-mono), ui-monospace, monospace;
+}
+
+/* Sheet grid: the faint 24 px squares of a survey sheet, for chosen sections. */
+.hx-grid {
+  background-image:
+    linear-gradient(to right, rgb(16 19 17 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(16 19 17 / 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.hx-grid-dark {
+  background-image:
+    linear-gradient(to right, rgb(241 239 232 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(241 239 232 / 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Highlighter: hi-vis behind a few words of a headline. */
+.hx-mark {
+  background: linear-gradient(transparent 12%, var(--color-vis) 12%, var(--color-vis) 88%, transparent 88%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0 0.12em;
+}
+
+/* Detection boxes lock on: each appears slightly large, settles, holds, then fades so the
+   loop can repeat. --hx-delay staggers them. Under reduced motion the base rule below ends
+   the animation at once and `both` keeps the box visible. */
+.hx-lock {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hx-lock 9s cubic-bezier(0.2, 0.7, 0.2, 1) infinite both;
+  animation-delay: var(--hx-delay, 0s);
+}
+
+@keyframes hx-lock {
+  0% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+  6%,
+  80% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  88%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+/* Flight path draws itself (report figure). pathLength="1" on the path makes it length-free. */
+.hx-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: hx-draw 6s ease-in-out infinite both;
+}
+
+@keyframes hx-draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  60%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Findings ticker: two copies of the list slide left by one copy's width, then repeat. */
+.hx-ticker {
+  animation: hx-ticker 60s linear infinite;
+}
+
+.hx-ticker:hover {
+  animation-play-state: paused;
+}
+
+@keyframes hx-ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* The "LIVE" dot blinks slowly. */
+.hx-blink {
+  animation: hx-blink 1.6s steps(2, jump-none) infinite;
+}
+
+@keyframes hx-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--color-vis);
+    color: var(--color-ink);
+  }
+
+  /* Anchored sections clear the sticky header. */
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px var(--color-vis);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      animation-delay: 0s !important;
+      transition-duration: 0.01ms !important;
+    }
+    /* The loops end hidden, so under reduced motion they don't run at all: boxes and
+       paths show in their finished state. */
+    .hx-lock,
+    .hx-blink {
+      animation: none !important;
+    }
+    /* The ticker stands still and wraps; its hidden second copy is not shown. */
+    .hx-ticker {
+      animation: none !important;
+      width: auto;
+      flex-wrap: wrap;
+    }
+    .hx-ticker > ul {
+      flex-wrap: wrap;
+      row-gap: 0.5rem;
+    }
+    .hx-ticker > ul[aria-hidden] {
+      display: none;
+    }
+    .hx-draw {
+      animation: none !important;
+      stroke-dashoffset: 0;
+    }
+  }
+}

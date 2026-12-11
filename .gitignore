@@ -1,0 +1,13 @@
+# Dependencies and Next.js build output.
+/node_modules/
+/.next/
+/out/
+next-env.d.ts
+.vercel
+
+# Local secrets: only .env.example is committed.
+.env*
+!.env.example
+
+.DS_Store
+*.tsbuildinfo
