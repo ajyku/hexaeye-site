@@ -6,9 +6,9 @@ export const SITE = {
   // Canonical origin, no trailing slash (D4). www.hexaeye.com redirects here (Vercel domains).
   url: "https://hexaeye.com",
   name: "Hexaeye",
-  line: "Physical AI for sites that never stop.",
+  line: "Physical AI for operations that never stop.",
   title: "Hexaeye: Physical AI for industrial safety and operations",
-  shareTitle: "Hexaeye: Physical AI for sites that never stop",
+  shareTitle: "Hexaeye: Physical AI for operations that never stop",
   // ≤ 155 characters.
   description:
     "Hexaeye turns video from drones and fixed cameras into events, evidence and reports, for safety, operations and security on industrial sites.",

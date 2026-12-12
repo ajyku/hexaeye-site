@@ -3,7 +3,7 @@
 
 export const HOME = {
   eyebrow: "Physical AI · vision analytics",
-  title: ["Physical AI for", "sites that never stop."],
+  title: ["Physical AI for", "operations that never\u00a0stop."],
   lead: "From the air and the ground: events found, checked by a person, reported.",
   figure: "Fig. 01 — A site seen through many facets",
   figureAlt:

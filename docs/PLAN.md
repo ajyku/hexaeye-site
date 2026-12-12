@@ -10,7 +10,7 @@ This repository is public: no client names, sites, footage, prices or internal s
 
 |                    |                                                                                                                                          |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| **Line**           | Physical AI for sites that never stop. (Ajay, Dec 12, 2026; replaces "the places people work")                                           |
+| **Line**           | Physical AI for operations that never stop. (Ajay, Dec 12, 2026; replaces "the places people work" and "sites that never stop")          |
 | **What it is**     | One vision AI platform that watches video from the air and the ground and turns it into events, evidence and reports a person can act on |
 | **Vantage points** | **Air** (Fly: drones and docks) · **Ground** (fixed cameras) · **On-premise** (edge, for sites that keep video inside)                   |
 | **Who buys**       | Enterprises and plants · public sector · drone service providers (DSPs) who resell it · system integrators                               |
@@ -124,18 +124,18 @@ One drawing engine, many scenes, the same style as v1's live view and report:
 
 ### 5.1 Home
 
-| #   | Section             | Content                                                                                                                                                                                          |
-| --- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1   | Hero                | "Physical AI for sites that never stop." · "From the air and the ground: events found, checked by a person, reported." · Talk to us · Explore solutions · compound-eye figure with the line logo |
-| 2   | Findings ticker     | Events scrolling across industries: "Helmet missing · Gate 3 — Hot spot · Conveyor 2 — Truck in no-go zone — Crowd · 9 people …"                                                                 |
-| 3   | Solutions           | 4 groups × their use cases: a tile per use case with a scene crop, name, one line and label (Pixroot breadth)                                                                                    |
-| 4   | Air and ground      | Live view figure (air) next to an oblique camera figure (ground); one line each                                                                                                                  |
-| 5   | How it works        | See → Detect → Decide → Report                                                                                                                                                                   |
-| 6   | Industries          | 8 tiles                                                                                                                                                                                          |
-| 7   | Built for your site | "Don't see your problem? We train for it." → contact (the build-on-request model)                                                                                                                |
-| 8   | Partners            | Hi-vis band for DSPs and system integrators                                                                                                                                                      |
-| 9   | Proof slot          | Hidden until a real case study                                                                                                                                                                   |
-| 10  | Contact             |                                                                                                                                                                                                  |
+| #   | Section             | Content                                                                                                                                                                                               |
+| --- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Hero                | "Physical AI for operations that never stop." · "From the air and the ground: events found, checked by a person, reported." · Talk to us · Explore solutions · compound-eye figure with the line logo |
+| 2   | Findings ticker     | Events scrolling across industries: "Helmet missing · Gate 3 — Hot spot · Conveyor 2 — Truck in no-go zone — Crowd · 9 people …"                                                                      |
+| 3   | Solutions           | 4 groups × their use cases: a tile per use case with a scene crop, name, one line and label (Pixroot breadth)                                                                                         |
+| 4   | Air and ground      | Live view figure (air) next to an oblique camera figure (ground); one line each                                                                                                                       |
+| 5   | How it works        | See → Detect → Decide → Report                                                                                                                                                                        |
+| 6   | Industries          | 8 tiles                                                                                                                                                                                               |
+| 7   | Built for your site | "Don't see your problem? We train for it." → contact (the build-on-request model)                                                                                                                     |
+| 8   | Partners            | Hi-vis band for DSPs and system integrators                                                                                                                                                           |
+| 9   | Proof slot          | Hidden until a real case study                                                                                                                                                                        |
+| 10  | Contact             |                                                                                                                                                                                                       |
 
 ### 5.2 Solutions (12)
 

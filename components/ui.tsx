@@ -79,7 +79,7 @@ export function PageTitle({
     <h1
       id={id}
       className={`text-balance font-display font-normal leading-[0.94] tracking-[-0.035em] ${
-        size === "lg" ? "text-[clamp(3rem,8.6vw,7rem)]" : "text-[clamp(2.6rem,6.4vw,5rem)]"
+        size === "lg" ? "text-[clamp(2.5rem,7.6vw,6.25rem)]" : "text-[clamp(2.6rem,6.4vw,5rem)]"
       }`}
     >
       {lead ? `${lead} ` : null}
