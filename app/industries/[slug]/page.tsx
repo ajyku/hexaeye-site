@@ -30,6 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     shareTitle: `Hexaeye for ${i.name.toLowerCase()}`,
     description: i.search.description,
     path: `/industries/${i.slug}`,
+    ownCard: true,
   })
 }
 
